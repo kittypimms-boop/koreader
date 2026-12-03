@@ -485,7 +485,8 @@ function DrawingCanvas:init()
                 if td then
                     self._touchdev = td
                     local PalmReject = require("lib/palmreject")
-                    -- Wall-clock ms. PalmReject's own default is os.clock(),
+                    -- Monotonic ms (time.now is CLOCK_MONOTONIC_COARSE; it stops
+                    -- during suspend). PalmReject's own default is os.clock(),
                     -- which is CPU time: it barely advances while the UI is
                     -- idle, so the pen blackout would outlast its 250 ms.
                     self._palmreject = PalmReject.new(nil, function()
